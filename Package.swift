@@ -1,11 +1,11 @@
 // swift-tools-version: 5.9
 // This file is GENERATED and published to the public distribution repo
 // (complycube/complycube-ios-sdk) by the release pipeline. Do not edit it there
-// by hand — edit scripts/spm-package/Package.swift.tmpl in the SDK source repo.
+// by hand — edit scripts/spm-package/core/Package.swift.tmpl in the SDK source repo.
 //
-// 2.1.3 and a7bfecd22f3d87f65c55aec16a5c179bcd92236386c9571f3e0309d00d9fc1b3 are substituted at release time:
-//   2.1.3  → the release tag (e.g. 2.0.16)
-//   a7bfecd22f3d87f65c55aec16a5c179bcd92236386c9571f3e0309d00d9fc1b3 → swift package compute-checksum ComplyCubeMobileSDK-SPM.zip
+// 2.2.3 and bea010bf9eead2018e0ab2f872f3336d25e9ad17cb5872da563f6a9b565cd01c are substituted at release time:
+//   2.2.3  → the release tag (e.g. 2.0.16)
+//   bea010bf9eead2018e0ab2f872f3336d25e9ad17cb5872da563f6a9b565cd01c → swift package compute-checksum ComplyCubeMobileSDK-SPM.zip
 //
 // The ComplyCube SDK ships as a closed-source binary XCFramework, built as a STATIC
 // archive so this package's dependency graph supplies every dependency exactly once.
@@ -16,6 +16,9 @@
 // A .binaryTarget can declare neither dependencies nor resources, so both are carried by
 // a separate source target ("ComplyCubeMobileSDKDependencies") vended in the same library
 // product. Consumers only ever `import ComplyCubeMobileSDK`.
+//
+// The NFC add-on is not part of this package (it is a CocoaPods pod on ComplyCube's JFrog,
+// see README), so an app with this package resolves no Regula.
 
 import PackageDescription
 
@@ -37,30 +40,25 @@ let package = Package(
         )
     ],
     dependencies: [
-        // IMPORTANT: every version here is EXACT, and must equal the pin in Podfile-spm
-        // in the SDK source repo — the version the binary XCFramework was compiled
-        // against. scripts/check-spm-dependency-alignment.py enforces the equality.
-        //
         // IMPORTANT: these version ranges must stay compatible with the versions the
         // binary XCFramework is COMPILED against — the pins in Podfile-spm in the SDK
         // source repo, which drive the SPM build. Each lower bound is the EXACT compiled-
         // against pin so resolution can never drop below it (GooglePlaces and FingerprintPro
         // in particular ship as closed-source binaries with no cross-minor ABI guarantee);
         // the upper bounds cap the major version so resolution cannot drift onto an
-        // ABI-incompatible release.
+        // ABI-incompatible release (scripts/check-spm-dependency-alignment.py enforces both).
         .package(url: "https://github.com/getsentry/sentry-cocoa", "8.57.0" ..< "9.0.0"),
         .package(url: "https://github.com/googlemaps/ios-places-sdk", "8.5.0" ..< "9.0.0"),
         .package(url: "https://github.com/airbnb/lottie-ios", "4.6.1" ..< "5.0.0"),
         .package(url: "https://github.com/auth0/JWTDecode.swift", "3.3.0" ..< "4.0.0"),
         .package(url: "https://github.com/fingerprintjs/fingerprintjs-pro-ios", "2.12.0" ..< "3.0.0"),
-        .package(url: "https://github.com/segmentio/analytics-ios", "4.1.8" ..< "5.0.0"),
         .package(url: "https://github.com/openid/AppAuth-iOS", "2.0.0" ..< "3.0.0")
     ],
     targets: [
         .binaryTarget(
             name: "ComplyCubeMobileSDK",
-            url: "https://github.com/complycube/complycube-ios-sdk/releases/download/2.1.3/ComplyCubeMobileSDK-SPM.zip",
-            checksum: "a7bfecd22f3d87f65c55aec16a5c179bcd92236386c9571f3e0309d00d9fc1b3"
+            url: "https://github.com/complycube/complycube-ios-sdk/releases/download/2.2.3/ComplyCubeMobileSDK-SPM.zip",
+            checksum: "bea010bf9eead2018e0ab2f872f3336d25e9ad17cb5872da563f6a9b565cd01c"
         ),
         // Carries what the binary target cannot declare for itself.
         //
@@ -79,7 +77,6 @@ let package = Package(
                 .product(name: "Lottie", package: "lottie-ios"),
                 .product(name: "JWTDecode", package: "JWTDecode.swift"),
                 .product(name: "FingerprintPro", package: "fingerprintjs-pro-ios"),
-                .product(name: "Segment", package: "analytics-ios"),
                 .product(name: "AppAuth", package: "AppAuth-iOS")
             ],
             path: "Sources/ComplyCubeMobileSDKDependencies",
